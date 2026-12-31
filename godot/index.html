@@ -95,6 +95,41 @@ body {
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 	</head>
 	<body>
+<script>
+// The browser only lets a page make sound after a real touch, and a phone keeps
+// the audio context suspended until then. This wraps the context so it can be
+// resumed on the first touch, and again whenever the page comes back.
+(function(){
+  var O = window.AudioContext || window.webkitAudioContext;
+  if (!O) return;
+  function W(){ var c = new O(arguments[0]); (window.__swAC = window.__swAC || []).push(c); return c; }
+  W.prototype = O.prototype;
+  window.AudioContext = W;
+  if (window.webkitAudioContext) window.webkitAudioContext = W;
+  function resumeAll(){
+    var a = window.__swAC || [];
+    for (var i = 0; i < a.length; i++) { try { if (a[i].state !== 'running') a[i].resume(); } catch (e) {} }
+  }
+  window.__swResume = resumeAll;
+  try {
+    var P = (window.AudioContext || window.webkitAudioContext).prototype;
+    if (P && P.createScriptProcessor) {
+      var orig = P.createScriptProcessor;
+      P.createScriptProcessor = function(){
+        var n = orig.apply(this, arguments);
+        window.__sp = 0;
+        var old = n.onaudioprocess;
+        n.onaudioprocess = function(e){ window.__sp = (window.__sp||0) + 1; if (old) return old.call(n, e); };
+        return n;
+      };
+    }
+  } catch (e) {}
+  var ev = ['pointerdown','touchstart','touchend','mousedown','keydown'];
+  for (var i = 0; i < ev.length; i++) window.addEventListener(ev[i], resumeAll, {capture:true, passive:true});
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) resumeAll(); });
+})();
+</script>
+
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
@@ -111,7 +146,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":166036,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":177060,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
