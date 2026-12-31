@@ -1,6 +1,6 @@
 // The whole game is one HTML file, so the cache is small and the game works with no network
 // after the first load.
-const CACHE = 'silent-ward-v8';
+const CACHE = 'silent-ward-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', (e) => {
