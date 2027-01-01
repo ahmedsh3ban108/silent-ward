@@ -1,0 +1,41 @@
+; The Silent Ward - Godot port. Authored entirely as text.
+config_version=5
+
+[autoload]
+
+Q="*res://scripts/quality.gd"
+
+[application]
+
+config/name="The Silent Ward"
+config/description="Chapter one. A port of the browser build."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+window/vsync/vsync_mode=1
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=false
+pointing/emulate_touch_from_mouse=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+limits/opengl/max_lights_per_object=12
+anti_aliasing/quality/msaa_3d=0
+environment/defaults/default_clear_color=Color(0.015, 0.017, 0.024, 1)
+
+[physics]
+
+3d/default_gravity=9.8

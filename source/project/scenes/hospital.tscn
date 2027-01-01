@@ -1,0 +1,2567 @@
+[gd_scene load_steps=133 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/orderly.gd" id="2_orderly"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/game.gd" id="4_game"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+resource_name = "floor"
+albedo_color = Color(0.0850, 0.0900, 0.0850, 1.00)
+roughness = 0.4
+metallic = 0.06
+[sub_resource type="StandardMaterial3D" id="Mat_ceil"]
+resource_name = "ceil"
+albedo_color = Color(0.0700, 0.0750, 0.0820, 1.00)
+roughness = 0.96
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+resource_name = "wall"
+albedo_color = Color(0.1850, 0.1950, 0.1820, 1.00)
+roughness = 0.95
+[sub_resource type="StandardMaterial3D" id="Mat_glass"]
+resource_name = "glass"
+albedo_color = Color(0.3000, 0.3600, 0.4000, 1.00)
+roughness = 0.12
+metallic = 0.5
+[sub_resource type="StandardMaterial3D" id="Mat_steel"]
+resource_name = "steel"
+albedo_color = Color(0.5500, 0.5700, 0.5800, 1.00)
+roughness = 0.3
+metallic = 0.8
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+resource_name = "iron"
+albedo_color = Color(0.0350, 0.0360, 0.0380, 1.00)
+roughness = 0.62
+metallic = 0.35
+[sub_resource type="StandardMaterial3D" id="Mat_desk"]
+resource_name = "desk"
+albedo_color = Color(0.1150, 0.1250, 0.1150, 1.00)
+roughness = 0.55
+metallic = 0.25
+[sub_resource type="StandardMaterial3D" id="Mat_trim"]
+resource_name = "trim"
+albedo_color = Color(0.0850, 0.0900, 0.0850, 1.00)
+roughness = 0.55
+metallic = 0.45
+[sub_resource type="StandardMaterial3D" id="Mat_wain"]
+resource_name = "wain"
+albedo_color = Color(0.0620, 0.0720, 0.0660, 1.00)
+roughness = 0.9
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+resource_name = "wood"
+albedo_color = Color(0.1250, 0.1180, 0.0980, 1.00)
+roughness = 0.62
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+resource_name = "dark"
+albedo_color = Color(0.0220, 0.0240, 0.0280, 1.00)
+roughness = 0.95
+[sub_resource type="StandardMaterial3D" id="Mat_paper"]
+resource_name = "paper"
+albedo_color = Color(0.3400, 0.3300, 0.2800, 1.00)
+roughness = 0.95
+[sub_resource type="StandardMaterial3D" id="Mat_sheet"]
+resource_name = "sheet"
+albedo_color = Color(0.3000, 0.2900, 0.2550, 1.00)
+roughness = 0.99
+[sub_resource type="StandardMaterial3D" id="Mat_seat"]
+resource_name = "seat"
+albedo_color = Color(0.0450, 0.0500, 0.0550, 1.00)
+roughness = 0.95
+[sub_resource type="StandardMaterial3D" id="Mat_carton"]
+resource_name = "carton"
+albedo_color = Color(0.2000, 0.1600, 0.1100, 1.00)
+roughness = 0.95
+[sub_resource type="StandardMaterial3D" id="Mat_tube"]
+resource_name = "tube"
+albedo_color = Color(0.8000, 0.8600, 0.8800, 1.00)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.5000, 0.5800, 0.5600, 1.00)
+emission_energy_multiplier = 1.6
+[sub_resource type="StandardMaterial3D" id="Mat_dead"]
+resource_name = "dead"
+albedo_color = Color(0.2600, 0.2700, 0.2500, 1.00)
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.0120, 0.0120, 0.0120, 1.00)
+emission_energy_multiplier = 0.4
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+resource_name = "door"
+albedo_color = Color(0.0850, 0.1000, 0.0900, 1.00)
+roughness = 0.75
+metallic = 0.15
+[sub_resource type="StandardMaterial3D" id="Mat_linen"]
+resource_name = "linen"
+albedo_color = Color(0.0840, 0.0790, 0.0690, 1.00)
+roughness = 0.99
+[sub_resource type="StandardMaterial3D" id="Mat_linen3"]
+resource_name = "linen3"
+albedo_color = Color(0.0940, 0.0880, 0.0760, 1.00)
+roughness = 0.99
+[sub_resource type="StandardMaterial3D" id="Mat_linen2"]
+resource_name = "linen2"
+albedo_color = Color(0.0720, 0.0680, 0.0590, 1.00)
+roughness = 0.99
+[sub_resource type="BoxMesh" id="BM_0"]
+size = Vector3(20, 0.2, 16)
+[sub_resource type="BoxShape3D" id="BS_0"]
+size = Vector3(20, 0.2, 16)
+[sub_resource type="BoxMesh" id="BM_1"]
+size = Vector3(0.4, 4.2, 16)
+[sub_resource type="BoxShape3D" id="BS_1"]
+size = Vector3(0.4, 4.2, 16)
+[sub_resource type="BoxMesh" id="BM_2"]
+size = Vector3(7.6, 4.2, 0.4)
+[sub_resource type="BoxShape3D" id="BS_2"]
+size = Vector3(7.6, 4.2, 0.4)
+[sub_resource type="BoxMesh" id="BM_3"]
+size = Vector3(4.8, 1.2, 0.4)
+[sub_resource type="BoxShape3D" id="BS_3"]
+size = Vector3(4.8, 1.2, 0.4)
+[sub_resource type="BoxMesh" id="BM_4"]
+size = Vector3(4.8, 0.9, 0.36)
+[sub_resource type="BoxShape3D" id="BS_4"]
+size = Vector3(4.8, 0.9, 0.36)
+[sub_resource type="BoxMesh" id="BM_5"]
+size = Vector3(0.06, 0.5, 0.06)
+[sub_resource type="BoxShape3D" id="BS_5"]
+size = Vector3(0.06, 0.5, 0.06)
+[sub_resource type="BoxMesh" id="BM_6"]
+size = Vector3(3.2, 0.05, 0.05)
+[sub_resource type="BoxShape3D" id="BS_6"]
+size = Vector3(3.2, 0.05, 0.05)
+[sub_resource type="BoxMesh" id="BM_7"]
+size = Vector3(8.2, 4.2, 0.4)
+[sub_resource type="BoxShape3D" id="BS_7"]
+size = Vector3(8.2, 4.2, 0.4)
+[sub_resource type="BoxMesh" id="BM_8"]
+size = Vector3(3.6, 1.1, 0.4)
+[sub_resource type="BoxShape3D" id="BS_8"]
+size = Vector3(3.6, 1.1, 0.4)
+[sub_resource type="BoxMesh" id="BM_9"]
+size = Vector3(7.6, 1.04, 0.72)
+[sub_resource type="BoxShape3D" id="BS_9"]
+size = Vector3(7.6, 1.04, 0.72)
+[sub_resource type="BoxMesh" id="BM_10"]
+size = Vector3(7.8, 0.05, 0.82)
+[sub_resource type="BoxShape3D" id="BS_10"]
+size = Vector3(7.8, 0.05, 0.82)
+[sub_resource type="BoxMesh" id="BM_11"]
+size = Vector3(7.4, 0.2, 0.6)
+[sub_resource type="BoxShape3D" id="BS_11"]
+size = Vector3(7.4, 0.2, 0.6)
+[sub_resource type="BoxMesh" id="BM_12"]
+size = Vector3(1.7, 0.8, 0.06)
+[sub_resource type="BoxShape3D" id="BS_12"]
+size = Vector3(1.7, 0.8, 0.06)
+[sub_resource type="BoxMesh" id="BM_13"]
+size = Vector3(0.12, 0.05, 0.05)
+[sub_resource type="BoxShape3D" id="BS_13"]
+size = Vector3(0.12, 0.05, 0.05)
+[sub_resource type="BoxMesh" id="BM_14"]
+size = Vector3(0.5, 0.24, 0.4)
+[sub_resource type="BoxShape3D" id="BS_14"]
+size = Vector3(0.5, 0.24, 0.4)
+[sub_resource type="BoxMesh" id="BM_15"]
+size = Vector3(0.14, 0.14, 0.14)
+[sub_resource type="BoxShape3D" id="BS_15"]
+size = Vector3(0.14, 0.14, 0.14)
+[sub_resource type="BoxMesh" id="BM_16"]
+size = Vector3(0.4, 0.05, 0.3)
+[sub_resource type="BoxShape3D" id="BS_16"]
+size = Vector3(0.4, 0.05, 0.3)
+[sub_resource type="BoxMesh" id="BM_17"]
+size = Vector3(0.38, 0.02, 0.28)
+[sub_resource type="BoxShape3D" id="BS_17"]
+size = Vector3(0.38, 0.02, 0.28)
+[sub_resource type="BoxMesh" id="BM_18"]
+size = Vector3(7.2, 1.5, 0.06)
+[sub_resource type="BoxShape3D" id="BS_18"]
+size = Vector3(7.2, 1.5, 0.06)
+[sub_resource type="BoxMesh" id="BM_19"]
+size = Vector3(6.9, 1.2, 0.02)
+[sub_resource type="BoxShape3D" id="BS_19"]
+size = Vector3(6.9, 1.2, 0.02)
+[sub_resource type="BoxMesh" id="BM_20"]
+size = Vector3(0.6, 0.2, 0.02)
+[sub_resource type="BoxShape3D" id="BS_20"]
+size = Vector3(0.6, 0.2, 0.02)
+[sub_resource type="BoxMesh" id="BM_21"]
+size = Vector3(0.5, 0.06, 0.48)
+[sub_resource type="BoxShape3D" id="BS_21"]
+size = Vector3(0.5, 0.06, 0.48)
+[sub_resource type="BoxMesh" id="BM_22"]
+size = Vector3(0.5, 0.5, 0.06)
+[sub_resource type="BoxShape3D" id="BS_22"]
+size = Vector3(0.5, 0.5, 0.06)
+[sub_resource type="BoxMesh" id="BM_23"]
+size = Vector3(0.045, 0.42, 0.045)
+[sub_resource type="BoxShape3D" id="BS_23"]
+size = Vector3(0.045, 0.42, 0.045)
+[sub_resource type="BoxMesh" id="BM_24"]
+size = Vector3(0.21, 0.004, 0.29)
+[sub_resource type="BoxShape3D" id="BS_24"]
+size = Vector3(0.21, 0.004, 0.29)
+[sub_resource type="BoxMesh" id="BM_25"]
+size = Vector3(0.55, 0.1, 0.9)
+[sub_resource type="BoxShape3D" id="BS_25"]
+size = Vector3(0.55, 0.1, 0.9)
+[sub_resource type="BoxMesh" id="BM_26"]
+size = Vector3(0.55, 0.06, 0.9)
+[sub_resource type="BoxShape3D" id="BS_26"]
+size = Vector3(0.55, 0.06, 0.9)
+[sub_resource type="BoxMesh" id="BM_27"]
+size = Vector3(0.04, 0.5, 0.04)
+[sub_resource type="BoxShape3D" id="BS_27"]
+size = Vector3(0.04, 0.5, 0.04)
+[sub_resource type="BoxMesh" id="BM_28"]
+size = Vector3(0.3, 0.14, 0.3)
+[sub_resource type="BoxShape3D" id="BS_28"]
+size = Vector3(0.3, 0.14, 0.3)
+[sub_resource type="BoxMesh" id="BM_29"]
+size = Vector3(5, 0.06, 0.22)
+[sub_resource type="BoxShape3D" id="BS_29"]
+size = Vector3(5, 0.06, 0.22)
+[sub_resource type="BoxMesh" id="BM_30"]
+size = Vector3(2.4, 0.06, 0.22)
+[sub_resource type="BoxShape3D" id="BS_30"]
+size = Vector3(2.4, 0.06, 0.22)
+[sub_resource type="BoxMesh" id="BM_31"]
+size = Vector3(3.6, 0.2, 40)
+[sub_resource type="BoxShape3D" id="BS_31"]
+size = Vector3(3.6, 0.2, 40)
+[sub_resource type="BoxMesh" id="BM_32"]
+size = Vector3(0.4, 4.2, 40)
+[sub_resource type="BoxShape3D" id="BS_32"]
+size = Vector3(0.4, 4.2, 40)
+[sub_resource type="BoxMesh" id="BM_33"]
+size = Vector3(3.6, 4.2, 0.4)
+[sub_resource type="BoxShape3D" id="BS_33"]
+size = Vector3(3.6, 4.2, 0.4)
+[sub_resource type="BoxMesh" id="BM_34"]
+size = Vector3(1.9, 2.1, 0.06)
+[sub_resource type="BoxShape3D" id="BS_34"]
+size = Vector3(1.9, 2.1, 0.06)
+[sub_resource type="BoxMesh" id="BM_35"]
+size = Vector3(0.05, 2, 0.05)
+[sub_resource type="BoxShape3D" id="BS_35"]
+size = Vector3(0.05, 2, 0.05)
+[sub_resource type="BoxMesh" id="BM_36"]
+size = Vector3(2.1, 0.12, 0.1)
+[sub_resource type="BoxShape3D" id="BS_36"]
+size = Vector3(2.1, 0.12, 0.1)
+[sub_resource type="BoxMesh" id="BM_37"]
+size = Vector3(0.06, 1.1, 40)
+[sub_resource type="BoxShape3D" id="BS_37"]
+size = Vector3(0.06, 1.1, 40)
+[sub_resource type="BoxMesh" id="BM_38"]
+size = Vector3(0.08, 0.05, 40)
+[sub_resource type="BoxShape3D" id="BS_38"]
+size = Vector3(0.08, 0.05, 40)
+[sub_resource type="BoxMesh" id="BM_39"]
+size = Vector3(0.92, 0.06, 1.95)
+[sub_resource type="BoxShape3D" id="BS_39"]
+size = Vector3(0.92, 0.06, 1.95)
+[sub_resource type="BoxMesh" id="BM_40"]
+size = Vector3(0.88, 0.16, 1.9)
+[sub_resource type="BoxShape3D" id="BS_40"]
+size = Vector3(0.88, 0.16, 1.9)
+[sub_resource type="BoxMesh" id="BM_41"]
+size = Vector3(0.7, 0.1, 0.36)
+[sub_resource type="BoxShape3D" id="BS_41"]
+size = Vector3(0.7, 0.1, 0.36)
+[sub_resource type="BoxMesh" id="BM_42"]
+size = Vector3(0.86, 0.05, 0.9)
+[sub_resource type="BoxShape3D" id="BS_42"]
+size = Vector3(0.86, 0.05, 0.9)
+[sub_resource type="BoxMesh" id="BM_43"]
+size = Vector3(0.86, 0.04, 0.22)
+[sub_resource type="BoxShape3D" id="BS_43"]
+size = Vector3(0.86, 0.04, 0.22)
+[sub_resource type="BoxMesh" id="BM_44"]
+size = Vector3(0.05, 0.32, 0.05)
+[sub_resource type="BoxShape3D" id="BS_44"]
+size = Vector3(0.05, 0.32, 0.05)
+[sub_resource type="BoxMesh" id="BM_45"]
+size = Vector3(0.05, 0.55, 0.05)
+[sub_resource type="BoxShape3D" id="BS_45"]
+size = Vector3(0.05, 0.55, 0.05)
+[sub_resource type="BoxMesh" id="BM_46"]
+size = Vector3(0.28, 0.04, 0.05)
+[sub_resource type="BoxShape3D" id="BS_46"]
+size = Vector3(0.28, 0.04, 0.05)
+[sub_resource type="BoxMesh" id="BM_47"]
+size = Vector3(0.05, 0.05, 39.2)
+[sub_resource type="BoxShape3D" id="BS_47"]
+size = Vector3(0.05, 0.05, 39.2)
+[sub_resource type="BoxMesh" id="BM_48"]
+size = Vector3(0.03, 2.1, 0.2)
+[sub_resource type="BoxShape3D" id="BS_48"]
+size = Vector3(0.03, 2.1, 0.2)
+[sub_resource type="BoxMesh" id="BM_49"]
+size = Vector3(1.5, 0.06, 0.2)
+[sub_resource type="BoxShape3D" id="BS_49"]
+size = Vector3(1.5, 0.06, 0.2)
+[sub_resource type="BoxMesh" id="BM_50"]
+size = Vector3(0.045, 0.045, 1.4)
+[sub_resource type="BoxShape3D" id="BS_50"]
+size = Vector3(0.045, 0.045, 1.4)
+[sub_resource type="BoxMesh" id="BM_51"]
+size = Vector3(0.22, 0.03, 0.22)
+[sub_resource type="BoxShape3D" id="BS_51"]
+size = Vector3(0.22, 0.03, 0.22)
+[sub_resource type="CylinderMesh" id="CM_52"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.16
+radial_segments = 12
+rings = 1
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+resource_name = "red"
+albedo_color = Color(0.4200, 0.0900, 0.0700, 1.00)
+roughness = 0.55
+metallic = 0.2
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 1
+background_color = Color(0.0120, 0.0140, 0.0200, 1.00)
+ambient_light_source = 2
+ambient_light_color = Color(0.2000, 0.2400, 0.3000, 1.00)
+ambient_light_energy = 0.115
+fog_enabled = true
+fog_light_color = Color(0.0480, 0.0440, 0.0380, 1.00)
+fog_light_energy = 0.6
+fog_density = 0.045
+fog_sky_affect = 0.0
+fog_depth_begin = 5.0
+fog_depth_end = 30.0
+fog_depth_curve = 1.4
+volumetric_fog_enabled = false
+volumetric_fog_density = 0.03
+volumetric_fog_albedo = Color(0.82, 0.86, 0.90, 1)
+volumetric_fog_anisotropy = 0.35
+volumetric_fog_length = 22.0
+volumetric_fog_ambient_inject = 0.2
+tonemap_mode = 3
+tonemap_exposure = 1.15
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 0.92
+[sub_resource type="CapsuleShape3D" id="Cap_player"]
+radius = 0.32
+height = 1.80
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="Level" type="StaticBody3D" parent="."]
+
+[node name="M000" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, -0.1, 8)
+mesh = SubResource("BM_0")
+material_override = SubResource("Mat_floor")
+[node name="C000" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, -0.1, 8)
+shape = SubResource("BS_0")
+[node name="M001" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.3, 8)
+mesh = SubResource("BM_0")
+material_override = SubResource("Mat_ceil")
+[node name="M002" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 2.1, 8)
+mesh = SubResource("BM_1")
+material_override = SubResource("Mat_wall")
+[node name="C002" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -10, 2.1, 8)
+shape = SubResource("BS_1")
+[node name="M003" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 2.1, 8)
+mesh = SubResource("BM_1")
+material_override = SubResource("Mat_wall")
+[node name="C003" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 10, 2.1, 8)
+shape = SubResource("BS_1")
+[node name="M004" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6.2, 2.1, 16)
+mesh = SubResource("BM_2")
+material_override = SubResource("Mat_wall")
+[node name="C004" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -6.2, 2.1, 16)
+shape = SubResource("BS_2")
+[node name="M005" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6.2, 2.1, 16)
+mesh = SubResource("BM_2")
+material_override = SubResource("Mat_wall")
+[node name="C005" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6.2, 2.1, 16)
+shape = SubResource("BS_2")
+[node name="M006" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 3.6, 16)
+mesh = SubResource("BM_3")
+material_override = SubResource("Mat_wall")
+[node name="M007" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 1.05, 16)
+mesh = SubResource("BM_4")
+material_override = SubResource("Mat_glass")
+[node name="M008" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.2, 1.6, 15.94)
+mesh = SubResource("BM_5")
+material_override = SubResource("Mat_steel")
+[node name="M009" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.2, 1.6, 15.94)
+mesh = SubResource("BM_5")
+material_override = SubResource("Mat_steel")
+[node name="M010" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 1.15, 15.9)
+mesh = SubResource("BM_6")
+material_override = SubResource("Mat_iron")
+[node name="M011" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 1.45, 15.9)
+mesh = SubResource("BM_6")
+material_override = SubResource("Mat_iron")
+[node name="M012" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.9, 2.1, 0)
+mesh = SubResource("BM_7")
+material_override = SubResource("Mat_wall")
+[node name="C012" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.9, 2.1, 0)
+shape = SubResource("BS_7")
+[node name="M013" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.9, 2.1, 0)
+mesh = SubResource("BM_7")
+material_override = SubResource("Mat_wall")
+[node name="C013" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 5.9, 2.1, 0)
+shape = SubResource("BS_7")
+[node name="M014" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 3.65, 0)
+mesh = SubResource("BM_8")
+material_override = SubResource("Mat_wall")
+[node name="M015" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 0.52, 6.2)
+mesh = SubResource("BM_9")
+material_override = SubResource("Mat_desk")
+[node name="C015" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 0.52, 6.2)
+shape = SubResource("BS_9")
+[node name="M016" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 1.06, 6.2)
+mesh = SubResource("BM_10")
+material_override = SubResource("Mat_trim")
+[node name="M017" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 0.1, 6.2)
+mesh = SubResource("BM_11")
+material_override = SubResource("Mat_wain")
+[node name="M018" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.4, 0.55, 5.86)
+mesh = SubResource("BM_12")
+material_override = SubResource("Mat_wood")
+[node name="M019" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.4, 0.92, 5.8)
+mesh = SubResource("BM_13")
+material_override = SubResource("Mat_steel")
+[node name="M020" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3.55, 0.55, 5.86)
+mesh = SubResource("BM_12")
+material_override = SubResource("Mat_wood")
+[node name="M021" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3.55, 0.92, 5.8)
+mesh = SubResource("BM_13")
+material_override = SubResource("Mat_steel")
+[node name="M022" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.7, 0.55, 5.86)
+mesh = SubResource("BM_12")
+material_override = SubResource("Mat_wood")
+[node name="M023" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.7, 0.92, 5.8)
+mesh = SubResource("BM_13")
+material_override = SubResource("Mat_steel")
+[node name="M024" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.15, 0.55, 5.86)
+mesh = SubResource("BM_12")
+material_override = SubResource("Mat_wood")
+[node name="M025" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.15, 0.92, 5.8)
+mesh = SubResource("BM_13")
+material_override = SubResource("Mat_steel")
+[node name="M026" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.2, 1.18, 6.15)
+mesh = SubResource("BM_14")
+material_override = SubResource("Mat_iron")
+[node name="M027" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.2, 1.06, 6.15)
+mesh = SubResource("BM_15")
+material_override = SubResource("Mat_dark")
+[node name="M028" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4.9, 1.14, 6.1)
+mesh = SubResource("BM_16")
+material_override = SubResource("Mat_paper")
+[node name="M029" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4.9, 1.17, 6.1)
+mesh = SubResource("BM_17")
+material_override = SubResource("Mat_sheet")
+[node name="M030" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 2.35, 0.28)
+mesh = SubResource("BM_18")
+material_override = SubResource("Mat_wood")
+[node name="M031" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 2.35, 0.34)
+mesh = SubResource("BM_19")
+material_override = SubResource("Mat_dark")
+[node name="M032" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.8, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M033" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.02, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M034" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4.24, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M035" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.68, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M036" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.9, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M037" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.12, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M038" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.34, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M039" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.44, 2.75, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M040" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.8, 2.47, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M041" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4.24, 2.47, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M042" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3.46, 2.47, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M043" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.68, 2.47, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M044" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.9, 2.47, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M045" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.12, 2.47, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M046" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.34, 2.47, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M047" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.8, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M048" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.02, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M049" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4.24, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M050" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3.46, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M051" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.68, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M052" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.9, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M053" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.34, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M054" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.44, 2.19, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M055" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.8, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M056" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -5.02, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M057" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -4.24, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M058" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -3.46, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M059" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.9, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M060" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.12, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M061" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.34, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M062" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.44, 1.91, 0.36)
+mesh = SubResource("BM_20")
+material_override = SubResource("Mat_paper")
+[node name="M063" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -6, 0.44, 10.4)
+mesh = SubResource("BM_21")
+material_override = SubResource("Mat_seat")
+[node name="C063" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -6, 0.44, 10.4)
+shape = SubResource("BS_21")
+[node name="M064" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -6, 0.72, 10.62)
+mesh = SubResource("BM_22")
+material_override = SubResource("Mat_seat")
+[node name="M065" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -5.79, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M066" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -6.21, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M067" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -5.79, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M068" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -6.21, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M069" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -4.95, 0.44, 10.4)
+mesh = SubResource("BM_21")
+material_override = SubResource("Mat_seat")
+[node name="C069" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -4.95, 0.44, 10.4)
+shape = SubResource("BS_21")
+[node name="M070" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -4.95, 0.72, 10.62)
+mesh = SubResource("BM_22")
+material_override = SubResource("Mat_seat")
+[node name="M071" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -4.74, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M072" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -5.16, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M073" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -4.74, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M074" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -5.16, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M075" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -3.9, 0.44, 10.4)
+mesh = SubResource("BM_21")
+material_override = SubResource("Mat_seat")
+[node name="C075" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -3.9, 0.44, 10.4)
+shape = SubResource("BS_21")
+[node name="M076" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -3.9, 0.72, 10.62)
+mesh = SubResource("BM_22")
+material_override = SubResource("Mat_seat")
+[node name="M077" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -3.69, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M078" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -4.11, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M079" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -3.69, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M080" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -4.11, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M081" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -2.85, 0.44, 10.4)
+mesh = SubResource("BM_21")
+material_override = SubResource("Mat_seat")
+[node name="C081" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -2.85, 0.44, 10.4)
+shape = SubResource("BS_21")
+[node name="M082" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -2.85, 0.72, 10.62)
+mesh = SubResource("BM_22")
+material_override = SubResource("Mat_seat")
+[node name="M083" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -2.64, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M084" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -3.06, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M085" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -2.64, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M086" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -3.06, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M087" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -1.8, 0.44, 10.4)
+mesh = SubResource("BM_21")
+material_override = SubResource("Mat_seat")
+[node name="C087" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -1.8, 0.44, 10.4)
+shape = SubResource("BS_21")
+[node name="M088" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -1.8, 0.72, 10.62)
+mesh = SubResource("BM_22")
+material_override = SubResource("Mat_seat")
+[node name="M089" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -1.59, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M090" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -2.01, 0.21, 10.59)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M091" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -1.59, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M092" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-1, 0, -0, 0, 1, 0, 0, 0, -1, -2.01, 0.21, 10.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M093" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.4, 0.44, 9)
+mesh = SubResource("BM_21")
+material_override = SubResource("Mat_seat")
+[node name="C093" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.4, 0.44, 9)
+shape = SubResource("BS_21")
+[node name="M094" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.62, 0.72, 9)
+mesh = SubResource("BM_22")
+material_override = SubResource("Mat_seat")
+[node name="M095" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.59, 0.21, 8.79)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M096" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.59, 0.21, 9.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M097" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.21, 0.21, 8.79)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M098" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.21, 0.21, 9.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M099" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.45, 0.44, 9)
+mesh = SubResource("BM_21")
+material_override = SubResource("Mat_seat")
+[node name="C099" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.45, 0.44, 9)
+shape = SubResource("BS_21")
+[node name="M100" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.67, 0.72, 9)
+mesh = SubResource("BM_22")
+material_override = SubResource("Mat_seat")
+[node name="M101" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.64, 0.21, 8.79)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M102" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.64, 0.21, 9.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M103" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.26, 0.21, 8.79)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M104" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.26, 0.21, 9.21)
+mesh = SubResource("BM_23")
+material_override = SubResource("Mat_iron")
+[node name="M105" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0.9219, 0, -0.3875, 0, 1, 0, 0.3875, 0, 0.9219, -7.4, 0.008, 12.6)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+[node name="M106" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0.3681, 0, -0.9298, 0, 1, 0, 0.9298, 0, 0.3681, -6.2, 0.008, 13.4)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+[node name="M107" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-0.4955, 0, -0.8686, 0, 1, 0, 0.8686, 0, -0.4955, -4.6, 0.008, 11.8)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+[node name="M108" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0.6997, 0, -0.7145, 0, 1, 0, 0.7145, 0, 0.6997, 3.2, 0.008, 12.2)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+[node name="M109" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-0.1201, 0, -0.9928, 0, 1, 0, 0.9928, 0, -0.1201, 5.1, 0.008, 13.6)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+[node name="M110" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(-0.8499, 0, -0.527, 0, 1, 0, 0.527, 0, -0.8499, -0.6, 0.008, 12.9)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+[node name="M111" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.6, 0.5, 4)
+mesh = SubResource("BM_25")
+material_override = SubResource("Mat_steel")
+[node name="M112" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.6, 0.9, 4)
+mesh = SubResource("BM_26")
+material_override = SubResource("Mat_steel")
+[node name="M113" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.36, 0.25, 3.58)
+mesh = SubResource("BM_27")
+material_override = SubResource("Mat_steel")
+[node name="M114" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.84, 0.25, 3.58)
+mesh = SubResource("BM_27")
+material_override = SubResource("Mat_steel")
+[node name="M115" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.36, 0.25, 4.42)
+mesh = SubResource("BM_27")
+material_override = SubResource("Mat_steel")
+[node name="M116" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.84, 0.25, 4.42)
+mesh = SubResource("BM_27")
+material_override = SubResource("Mat_steel")
+[node name="M117" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 8.6, 0.58, 4)
+mesh = SubResource("BM_28")
+material_override = SubResource("Mat_carton")
+[node name="M118" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 4.06, 6.4)
+mesh = SubResource("BM_29")
+material_override = SubResource("Mat_tube")
+[node name="M119" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6.4, 4.06, 12)
+mesh = SubResource("BM_30")
+material_override = SubResource("Mat_dead")
+[node name="M120" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, -0.1, -20)
+mesh = SubResource("BM_31")
+material_override = SubResource("Mat_floor")
+[node name="C120" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, -0.1, -20)
+shape = SubResource("BS_31")
+[node name="M121" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.3, -20)
+mesh = SubResource("BM_31")
+material_override = SubResource("Mat_ceil")
+[node name="M122" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.8, 2.1, -20)
+mesh = SubResource("BM_32")
+material_override = SubResource("Mat_wall")
+[node name="C122" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.8, 2.1, -20)
+shape = SubResource("BS_32")
+[node name="M123" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.8, 2.1, -20)
+mesh = SubResource("BM_32")
+material_override = SubResource("Mat_wall")
+[node name="C123" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.8, 2.1, -20)
+shape = SubResource("BS_32")
+[node name="M124" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 2.1, -40)
+mesh = SubResource("BM_33")
+material_override = SubResource("Mat_wall")
+[node name="C124" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 2.1, -40)
+shape = SubResource("BS_33")
+[node name="M125" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 1.05, -39.78)
+mesh = SubResource("BM_34")
+material_override = SubResource("Mat_door")
+[node name="M126" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.02, 1.05, -39.84)
+mesh = SubResource("BM_35")
+material_override = SubResource("Mat_steel")
+[node name="M127" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 2.16, -39.76)
+mesh = SubResource("BM_36")
+material_override = SubResource("Mat_trim")
+[node name="M128" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.78, 0.55, -20)
+mesh = SubResource("BM_37")
+material_override = SubResource("Mat_wain")
+[node name="M129" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.78, 1.11, -20)
+mesh = SubResource("BM_38")
+material_override = SubResource("Mat_trim")
+[node name="M130" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.78, 0.55, -20)
+mesh = SubResource("BM_37")
+material_override = SubResource("Mat_wain")
+[node name="M131" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.78, 1.11, -20)
+mesh = SubResource("BM_38")
+material_override = SubResource("Mat_trim")
+[node name="M132" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -3)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C132" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -3)
+shape = SubResource("BS_39")
+[node name="M133" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.52, -3)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M134" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.6, -2.38)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M135" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.62, -3.3)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M136" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.635, -3.74)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M137" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -3.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M138" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -3.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M139" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -2.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M140" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -2.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M141" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.62, -2.2)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M142" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.9, -2.2)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M143" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -6.5)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C143" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -6.5)
+shape = SubResource("BS_39")
+[node name="M144" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.52, -6.5)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M145" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.6, -5.88)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M146" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.62, -6.8)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M147" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.635, -7.24)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M148" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -7.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M149" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -7.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M150" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -5.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M151" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -5.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M152" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.62, -5.7)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M153" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.9, -5.7)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M154" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -10)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C154" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -10)
+shape = SubResource("BS_39")
+[node name="M155" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.52, -10)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M156" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.6, -9.38)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M157" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.62, -10.3)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M158" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.635, -10.74)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M159" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -10.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M160" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -10.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M161" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -9.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M162" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -9.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M163" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.62, -9.2)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M164" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.9, -9.2)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M165" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -13.5)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C165" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -13.5)
+shape = SubResource("BS_39")
+[node name="M166" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.52, -13.5)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M167" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.6, -12.88)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M168" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.62, -13.8)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M169" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.635, -14.24)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M170" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -14.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M171" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -14.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M172" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -12.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M173" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -12.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M174" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.62, -12.7)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M175" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.9, -12.7)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M176" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -17)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C176" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -17)
+shape = SubResource("BS_39")
+[node name="M177" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.52, -17)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M178" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.6, -16.38)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M179" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.62, -17.3)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M180" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.635, -17.74)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M181" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -17.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M182" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -17.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M183" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -16.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M184" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -16.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M185" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.62, -16.2)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M186" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.9, -16.2)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M187" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -20.5)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C187" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -20.5)
+shape = SubResource("BS_39")
+[node name="M188" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.52, -20.5)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M189" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.6, -19.88)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M190" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.62, -20.8)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M191" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.635, -21.24)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M192" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -21.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M193" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -21.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M194" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -19.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M195" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -19.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M196" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.62, -19.7)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M197" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.9, -19.7)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M198" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -24)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C198" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -24)
+shape = SubResource("BS_39")
+[node name="M199" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.52, -24)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M200" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.6, -23.38)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M201" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.62, -24.3)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M202" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.635, -24.74)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M203" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -24.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M204" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -24.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M205" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -23.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M206" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -23.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M207" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.62, -23.2)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M208" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.9, -23.2)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M209" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -27.5)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C209" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -27.5)
+shape = SubResource("BS_39")
+[node name="M210" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.52, -27.5)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M211" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.6, -26.88)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M212" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.62, -27.8)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M213" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.635, -28.24)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M214" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -28.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M215" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -28.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M216" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -26.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M217" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -26.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M218" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.62, -26.7)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M219" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.9, -26.7)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M220" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -31)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C220" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -31)
+shape = SubResource("BS_39")
+[node name="M221" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.52, -31)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M222" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.6, -30.38)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M223" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.62, -31.3)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M224" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.635, -31.74)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M225" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -31.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M226" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -31.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M227" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -30.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M228" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -30.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M229" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.62, -30.2)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M230" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.9, -30.2)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M231" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -34.5)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C231" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.32, -34.5)
+shape = SubResource("BS_39")
+[node name="M232" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.52, -34.5)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M233" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.6, -33.88)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M234" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.62, -34.8)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M235" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.05, 0.635, -35.24)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M236" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -35.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M237" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -35.4)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M238" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.63, 0.16, -33.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M239" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.47, 0.16, -33.6)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M240" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.62, -33.7)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M241" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.59, 0.9, -33.7)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M242" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -38)
+mesh = SubResource("BM_39")
+material_override = SubResource("Mat_iron")
+[node name="C242" type="CollisionShape3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.32, -38)
+shape = SubResource("BS_39")
+[node name="M243" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.52, -38)
+mesh = SubResource("BM_40")
+material_override = SubResource("Mat_linen")
+[node name="M244" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.6, -37.38)
+mesh = SubResource("BM_41")
+material_override = SubResource("Mat_linen3")
+[node name="M245" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.62, -38.3)
+mesh = SubResource("BM_42")
+material_override = SubResource("Mat_linen2")
+[node name="M246" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.05, 0.635, -38.74)
+mesh = SubResource("BM_43")
+material_override = SubResource("Mat_linen3")
+[node name="M247" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -38.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M248" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -38.9)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M249" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1.47, 0.16, -37.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M250" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.63, 0.16, -37.1)
+mesh = SubResource("BM_44")
+material_override = SubResource("Mat_steel")
+[node name="M251" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.62, -37.2)
+mesh = SubResource("BM_45")
+material_override = SubResource("Mat_steel")
+[node name="M252" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.59, 0.9, -37.2)
+mesh = SubResource("BM_46")
+material_override = SubResource("Mat_steel")
+[node name="M253" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.62, 2.52, -20)
+mesh = SubResource("BM_47")
+material_override = SubResource("Mat_steel")
+[node name="M254" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -0.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M255" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -0.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M256" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -0.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M257" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -1.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M258" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -1.3)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M259" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -1.52)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M260" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -1.74)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M261" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -1.96)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M262" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -2.2)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M263" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -2.42)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M264" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -2.64)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M265" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -2.86)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M266" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -3.1)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M267" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -3.32)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M268" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -3.54)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M269" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -3.76)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M270" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -5.8)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M271" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -6.02)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M272" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -6.24)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M273" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -6.46)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M274" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -6.7)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M275" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -6.92)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M276" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -7.14)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M277" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -7.36)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M278" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -7.6)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M279" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -7.82)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M280" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -8.04)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M281" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -8.26)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M282" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -8.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M283" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -8.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M284" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -8.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M285" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -9.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M286" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -11.2)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M287" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -11.42)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M288" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -11.64)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M289" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -11.86)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M290" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -12.1)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M291" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -12.32)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M292" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -12.54)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M293" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -12.76)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M294" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -13)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M295" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -13.22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M296" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -13.44)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M297" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -13.66)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M298" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -15.7)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M299" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -15.92)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M300" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -16.14)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M301" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -16.36)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M302" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -16.6)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M303" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -16.82)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M304" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -17.04)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M305" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -17.26)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M306" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -17.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M307" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -17.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M308" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -17.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M309" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -18.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M310" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -18.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M311" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -18.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M312" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -18.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M313" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -19.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M314" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -21.1)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M315" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -21.32)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M316" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -21.54)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M317" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -21.76)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M318" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M319" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -22.22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M320" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -22.44)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M321" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -22.66)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M322" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -22.9)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M323" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -23.12)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M324" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -23.34)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M325" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -23.56)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M326" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -25.6)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M327" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -25.82)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M328" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -26.04)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M329" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -26.26)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M330" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -26.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M331" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -26.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M332" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -26.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M333" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -27.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M334" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -27.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M335" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -27.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M336" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -27.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M337" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -28.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M338" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -28.3)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M339" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -28.52)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M340" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -28.74)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M341" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -28.96)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M342" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -31)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M343" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -31.22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M344" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -31.44)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M345" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -31.66)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M346" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -31.9)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M347" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -32.12)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M348" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -32.34)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M349" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -32.56)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M350" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -32.8)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M351" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -33.02)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M352" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -33.24)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M353" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -33.46)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M354" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -35.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M355" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -35.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M356" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -35.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M357" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -36.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M358" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -36.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M359" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -36.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M360" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -36.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M361" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -37.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M362" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -37.3)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M363" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -37.52)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M364" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -37.74)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M365" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -37.96)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M366" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -38.2)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M367" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -38.42)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M368" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.57, 1.45, -38.64)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M369" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -0.67, 1.45, -38.86)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M370" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.62, 2.52, -20)
+mesh = SubResource("BM_47")
+material_override = SubResource("Mat_steel")
+[node name="M371" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -0.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M372" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -0.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M373" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -0.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M374" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -1.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M375" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -1.3)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M376" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -1.52)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M377" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -1.74)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M378" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -1.96)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M379" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -2.2)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M380" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -2.42)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M381" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -2.64)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M382" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -2.86)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M383" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -3.1)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M384" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -3.32)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M385" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -3.54)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M386" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -3.76)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M387" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -5.8)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M388" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -6.02)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M389" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -6.24)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M390" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -6.46)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M391" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -6.7)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M392" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -6.92)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M393" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -7.14)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M394" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -7.36)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M395" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -7.6)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M396" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -7.82)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M397" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -8.04)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M398" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -8.26)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M399" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -8.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M400" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -8.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M401" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -8.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M402" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -9.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M403" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -11.2)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M404" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -11.42)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M405" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -11.64)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M406" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -11.86)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M407" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -12.1)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M408" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -12.32)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M409" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -12.54)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M410" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -12.76)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M411" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -13)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M412" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -13.22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M413" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -13.44)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M414" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -13.66)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M415" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -15.7)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M416" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -15.92)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M417" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -16.14)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M418" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -16.36)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M419" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -16.6)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M420" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -16.82)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M421" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -17.04)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M422" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -17.26)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M423" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -17.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M424" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -17.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M425" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -17.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M426" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -18.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M427" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -18.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M428" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -18.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M429" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -18.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M430" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -19.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M431" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -21.1)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M432" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -21.32)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M433" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -21.54)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M434" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -21.76)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M435" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M436" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -22.22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M437" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -22.44)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M438" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -22.66)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M439" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -22.9)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M440" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -23.12)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M441" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -23.34)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M442" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -23.56)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M443" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -25.6)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M444" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -25.82)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M445" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -26.04)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M446" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -26.26)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M447" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -26.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M448" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -26.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M449" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -26.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M450" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -27.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M451" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -27.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M452" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -27.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M453" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -27.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M454" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -28.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M455" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -28.3)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M456" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -28.52)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M457" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -28.74)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M458" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -28.96)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M459" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -31)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M460" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -31.22)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M461" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -31.44)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M462" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -31.66)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M463" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -31.9)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M464" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -32.12)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M465" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -32.34)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M466" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -32.56)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M467" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -32.8)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M468" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -33.02)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M469" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -33.24)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M470" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -33.46)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M471" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -35.5)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M472" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -35.72)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M473" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -35.94)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M474" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -36.16)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M475" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -36.4)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M476" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -36.62)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M477" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -36.84)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M478" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -37.06)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M479" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -37.3)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M480" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -37.52)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M481" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -37.74)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M482" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -37.96)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M483" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -38.2)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M484" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -38.42)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M485" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.67, 1.45, -38.64)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M486" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.57, 1.45, -38.86)
+mesh = SubResource("BM_48")
+material_override = SubResource("Mat_sheet")
+[node name="M487" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.06, -2)
+mesh = SubResource("BM_49")
+material_override = SubResource("Mat_tube")
+[node name="M488" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.06, -8)
+mesh = SubResource("BM_49")
+material_override = SubResource("Mat_dead")
+[node name="M489" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.06, -14)
+mesh = SubResource("BM_49")
+material_override = SubResource("Mat_tube")
+[node name="M490" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.06, -20)
+mesh = SubResource("BM_49")
+material_override = SubResource("Mat_tube")
+[node name="M491" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.06, -26)
+mesh = SubResource("BM_49")
+material_override = SubResource("Mat_dead")
+[node name="M492" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.06, -32)
+mesh = SubResource("BM_49")
+material_override = SubResource("Mat_tube")
+[node name="M493" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.06, -38)
+mesh = SubResource("BM_49")
+material_override = SubResource("Mat_tube")
+[node name="M494" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.15, 0.05, -11.6)
+mesh = SubResource("BM_50")
+material_override = SubResource("Mat_steel")
+[node name="M495" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.15, 0.06, -10.9)
+mesh = SubResource("BM_51")
+material_override = SubResource("Mat_steel")
+[node name="M496" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0.829, 0, -0.5592, 0, 1, 0, 0.5592, 0, 0.829, -0.3, 0.008, -16.4)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+[node name="M497" type="MeshInstance3D" parent="Level"]
+transform = Transform3D(0.6157, 0, 0.788, 0, 1, 0, -0.788, 0, 0.6157, 0.4, 0.008, -23.2)
+mesh = SubResource("BM_24")
+material_override = SubResource("Mat_paper")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="L00" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -2.6, 4.02, 6.4)
+light_color = Color(0.8600, 0.9000, 0.8400, 1.00)
+light_energy = 3.2
+omni_range = 9
+shadow_enabled = true
+[node name="L01" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 6.4, 4.02, 12)
+light_color = Color(0.8000, 0.8400, 0.7800, 1.00)
+light_energy = 1.6
+omni_range = 7
+shadow_enabled = false
+[node name="L02" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.02, -2)
+light_color = Color(0.8400, 0.8800, 0.8200, 1.00)
+light_energy = 3.4
+omni_range = 8
+shadow_enabled = false
+[node name="L03" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.02, -8)
+light_color = Color(0.8400, 0.8800, 0.8200, 1.00)
+light_energy = 1.4
+omni_range = 8
+shadow_enabled = false
+[node name="L04" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.02, -14)
+light_color = Color(0.8400, 0.8800, 0.8200, 1.00)
+light_energy = 3.4
+omni_range = 8
+shadow_enabled = false
+[node name="L05" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.02, -20)
+light_color = Color(0.8400, 0.8800, 0.8200, 1.00)
+light_energy = 3.4
+omni_range = 8
+shadow_enabled = true
+[node name="L06" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.02, -26)
+light_color = Color(0.8400, 0.8800, 0.8200, 1.00)
+light_energy = 1.4
+omni_range = 8
+shadow_enabled = false
+[node name="L07" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.02, -32)
+light_color = Color(0.8400, 0.8800, 0.8200, 1.00)
+light_energy = 3.4
+omni_range = 8
+shadow_enabled = false
+[node name="L08" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 4.02, -38)
+light_color = Color(0.8400, 0.8800, 0.8200, 1.00)
+light_energy = 3.4
+omni_range = 8
+shadow_enabled = false
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="Battery1" type="Node3D" parent="Pickups" groups=["battery"]]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, -1, 1.02, -1.55)
+[node name="Cell" type="MeshInstance3D" parent="Pickups/Battery1"]
+mesh = SubResource("CM_52")
+material_override = SubResource("Mat_red")
+[node name="Glow" type="OmniLight3D" parent="Pickups/Battery1"]
+light_color = Color(1.0000, 0.5500, 0.2500, 1.00)
+light_energy = 0.6
+omni_range = 1.6
+[node name="Battery2" type="Node3D" parent="Pickups" groups=["battery"]]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 1.45, 0.06, -16.6)
+[node name="Cell" type="MeshInstance3D" parent="Pickups/Battery2"]
+mesh = SubResource("CM_52")
+material_override = SubResource("Mat_red")
+[node name="Glow" type="OmniLight3D" parent="Pickups/Battery2"]
+light_color = Color(1.0000, 0.5500, 0.2500, 1.00)
+light_energy = 0.6
+omni_range = 1.6
+
+[node name="Player" type="CharacterBody3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Cap_player")
+
+[node name="Head" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+fov = 72.0
+near = 0.05
+far = 90.0
+
+[node name="Torch" type="SpotLight3D" parent="Player/Head/Camera3D"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.16, -0.14, -0.12)
+light_color = Color(1.0000, 0.9450, 0.8600, 1.00)
+light_energy = 5.5
+spot_range = 30.0
+spot_angle = 24.0
+spot_angle_attenuation = 0.55
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 1.6
+distance_fade_enabled = false
+
+[node name="Spill" type="SpotLight3D" parent="Player/Head/Camera3D"]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0.16, -0.14, -0.12)
+light_color = Color(1.0000, 0.9450, 0.8600, 1.00)
+light_energy = 0.30
+spot_range = 18.0
+spot_angle = 70.0
+spot_angle_attenuation = 2.4
+shadow_enabled = false
+
+[node name="Orderly" type="Node3D" parent="."]
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 0, 0, -21)
+script = ExtResource("2_orderly")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="Game" type="Node" parent="."]
+script = ExtResource("4_game")
+

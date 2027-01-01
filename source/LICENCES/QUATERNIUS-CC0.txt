@@ -1,0 +1,15 @@
+Universal Base Characters and Universal Animation Library
+by Quaternius. Released under CC0 1.0 Universal (public domain dedication).
+
+Source pages:
+  https://quaternius.com/packs/universalbasecharacters.html
+  https://quaternius.itch.io/universal-base-characters
+  https://quaternius.com/packs/universalanimationlibrary.html
+  https://quaternius.itch.io/universal-animation-library
+
+Both archives ship a Licence file reading "CC0 1.0 Universal". Free to use in
+personal, educational and commercial projects, no attribution required.
+
+Files used, and where they go:
+  project/assets/characters/Female.glb        base character, 65-joint rig, no clips
+  project/assets/characters/UAL1_Standard.glb 43 animation clips on the same rig
